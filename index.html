@@ -1,533 +1,1266 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منصة شط العرب التعليمية V5.0</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    
-    <style>
-        :root {
-            --bg-dark: #111827;
-            --sidebar: #1f2937;
-            --primary: #d97706; /* لون ذهبي غامق */
-            --accent: #f59e0b;  /* لون ذهبي فاتح */
-            --text: #f3f4f6;
-            --glass: rgba(31, 41, 55, 0.7);
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICEBATH.IRAQ — أول متجر عراقي لأحواض الـ Ice Bath</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
 
-        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        
-        body { margin: 0; background: var(--bg-dark); color: var(--text); height: 100vh; display: flex; overflow: hidden; }
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Tajawal', 'sans-serif'],
+          },
+          colors: {
+            arctic: {
+              950: '#040810',
+              900: '#060B14',
+              800: '#0B1320',
+              700: '#111D30',
+              600: '#1B2D47',
+            },
+            glacier: {
+              300: '#BAE6FD',
+              400: '#7DD3FC',
+              500: '#38BDF8',
+              600: '#0284C7',
+            }
+          }
+        }
+      }
+    };
+  </script>
 
-        /* --- شاشة الدخول --- */
-        #login-overlay {
-            position: fixed; inset: 0; z-index: 9999;
-            background: radial-gradient(circle, #1f2937 0%, #000000 100%);
-            display: flex; align-items: center; justify-content: center;
-        }
-        .login-card {
-            background: rgba(255,255,255,0.05); padding: 40px; border-radius: 20px;
-            width: 400px; text-align: center; border: 1px solid var(--primary);
-            backdrop-filter: blur(10px); box-shadow: 0 0 30px rgba(217, 119, 6, 0.2);
-        }
+  <style>
+    :root {
+      --bg-deep: #060B14;
+      --bg-card: #0B1320;
+      --accent: #38BDF8;
+      --accent-soft: #7DD3FC;
+    }
 
-        /* --- الهيكل العام --- */
-        .sidebar {
-            width: 280px; background: var(--sidebar); border-left: 1px solid #374151;
-            display: flex; flex-direction: column; padding: 20px; transition: 0.3s;
-        }
-        .main-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative; }
-        .top-bar {
-            height: 60px; background: var(--sidebar); border-bottom: 1px solid #374151;
-            display: flex; align-items: center; justify-content: space-between; padding: 0 20px;
-        }
+    * {
+      box-sizing: border-box;
+    }
 
-        /* --- العناصر --- */
-        .btn {
-            background: linear-gradient(45deg, var(--primary), var(--accent));
-            color: black; border: none; padding: 10px 20px; border-radius: 8px;
-            cursor: pointer; font-weight: bold; transition: 0.2s; width: 100%; margin-top: 10px;
-        }
-        .btn:hover { transform: scale(1.02); }
-        .btn-danger { background: #ef4444; color: white; }
-        
-        input, select, textarea {
-            width: 100%; padding: 12px; margin: 8px 0; background: #374151;
-            border: 1px solid #4b5563; color: white; border-radius: 8px; outline: none;
-        }
-        
-        .menu-item {
-            padding: 12px; margin: 5px 0; border-radius: 10px; cursor: pointer;
-            color: #9ca3af; transition: 0.3s; display: flex; align-items: center; gap: 10px;
-        }
-        .menu-item:hover, .menu-item.active { background: var(--primary); color: black; }
+    body {
+      background-color: var(--bg-deep);
+      color: #F1F5F9;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      overflow-x: hidden;
+    }
 
-        /* --- الجداول والدردشة --- */
-        .page-section { display: none; padding: 20px; height: 100%; overflow-y: auto; }
-        .active-section { display: block; }
+    /* Glassmorphism panels */
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(17, 29, 48, 0.72), rgba(11, 19, 32, 0.56));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(125, 211, 252, 0.14);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
 
-        .chat-box {
-            height: calc(100% - 60px); overflow-y: auto; padding: 15px;
-            background: rgba(0,0,0,0.2); border-radius: 10px; margin-bottom: 10px;
-        }
-        .msg { padding: 8px 12px; margin: 5px 0; border-radius: 8px; max-width: 80%; width: fit-content; font-size: 0.9rem; }
-        .msg.me { background: var(--primary); color: black; margin-right: auto; }
-        .msg.other { background: #374151; margin-left: auto; }
+    .glass-nav {
+      background: rgba(6, 11, 20, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.12);
+    }
 
-        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
-        th, td { padding: 12px; border: 1px solid #4b5563; text-align: center; }
-        th { background: #374151; color: var(--accent); }
+    /* Ambient glow effects */
+    .ice-glow {
+      box-shadow: 0 0 32px rgba(56, 189, 248, 0.25);
+    }
 
-        /* --- ملاحظات --- */
-        .note-card {
-            background: #374151; padding: 10px; margin-bottom: 10px; border-radius: 8px;
-            border-right: 4px solid var(--primary);
-        }
-    </style>
+    .ice-text-gradient {
+      background: linear-gradient(135deg, #FFFFFF 0%, #BAE6FD 48%, #38BDF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .bg-grid {
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Custom range slider for temperature widget */
+    input[type="range"].temp-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0EA5E9 0%, #38BDF8 35%, #94A3B8 70%, #F97316 100%);
+      outline: none;
+    }
+
+    input[type="range"].temp-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid #38BDF8;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.85);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].temp-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    input[type="range"].temp-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid #38BDF8;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.85);
+      cursor: pointer;
+    }
+
+    /* Product card hover */
+    .product-card {
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(56, 189, 248, 0.42);
+      box-shadow: 0 22px 45px rgba(2, 132, 199, 0.18);
+    }
+
+    /* Drawer & Modal transitions */
+    .drawer-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Snow canvas */
+    #frostCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.55;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060B14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1B2D47;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38BDF8;
+    }
+  </style>
 </head>
-<body>
+<body class="relative min-h-screen selection:bg-sky-500/30 selection:text-white">
 
-<div id="login-overlay">
-    <div class="login-card">
-        <i class="fas fa-graduation-cap fa-3x" style="color:var(--primary); margin-bottom:15px;"></i>
-        <h2>مدارس شط العرب</h2>
-        <p style="opacity:0.7">النظام الإداري V5.0</p>
-        
-        <input type="text" id="log-user" placeholder="اسم المستخدم">
-        <input type="password" id="log-pass" placeholder="كلمة المرور">
-        <button class="btn" onclick="app.login()">دخول آمن</button>
-        
-        <div style="margin-top:20px; font-size:0.8rem; color:#6b7280; border-top:1px solid #333; padding-top:10px;">
-            للأدمن: admin / 951357094
+  <!-- Ambient frost particles -->
+  <canvas id="frostCanvas"></canvas>
+
+  <!-- Subtle background radial glows -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+    <div class="absolute -top-40 right-1/4 h-[520px] w-[520px] rounded-full bg-sky-500/12 blur-[120px]"></div>
+    <div class="absolute top-1/3 -left-32 h-[440px] w-[440px] rounded-full bg-cyan-400/10 blur-[120px]"></div>
+    <div class="absolute bottom-0 right-10 h-[380px] w-[380px] rounded-full bg-blue-600/10 blur-[110px]"></div>
+  </div>
+
+  <!-- Top Announcement Bar -->
+  <div class="relative z-40 bg-gradient-to-l from-sky-600 via-cyan-500 to-sky-600 text-slate-950 font-bold text-xs sm:text-sm py-2 px-4 text-center shadow-lg">
+    <span class="inline-flex items-center gap-2">
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07" stroke-linecap="round"/>
+      </svg>
+      توصيل مجاني لجميع أنحاء العراق
+    </span>
+  </div>
+
+  <!-- Sticky Glass Navbar -->
+  <header class="sticky top-0 z-40 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-lg shadow-sky-500/30 group-hover:scale-105 transition">
+          <svg class="w-6 h-6 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" stroke-linejoin="round"/>
+          </svg>
         </div>
+        <div class="leading-tight">
+          <div class="font-black text-lg sm:text-xl tracking-wide text-white">ICEBATH<span class="text-sky-400">.IRAQ</span></div>
+          <div class="text-[11px] text-sky-200/75 hidden sm:block">أول متجر عراقي لأحواض الاستشفاء</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-200">
+        <a href="#home" class="hover:text-sky-300 transition">الرئيسية</a>
+        <a href="#products" class="hover:text-sky-300 transition">منتجاتنا</a>
+        <a href="#benefits" class="hover:text-sky-300 transition">ليش Ice Bath؟</a>
+        <a href="#contact" class="hover:text-sky-300 transition">تواصل معنا</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="openCartBtn" type="button" class="relative inline-flex items-center gap-2 rounded-xl bg-slate-900/80 border border-sky-400/30 hover:border-sky-300 px-3.5 sm:px-4 py-2.5 text-sm font-bold text-white transition shadow-lg">
+          <svg class="w-5 h-5 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 6h15l-1.5 9h-12z" stroke-linejoin="round"/>
+            <path d="M6 6L5 3H2" stroke-linecap="round"/>
+            <circle cx="9" cy="20" r="1.5"/>
+            <circle cx="18" cy="20" r="1.5"/>
+          </svg>
+          <span class="hidden sm:inline">سلة الطلب</span>
+          <span id="cartBadge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-sky-400 text-slate-950 text-xs font-black">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" type="button" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-900/80 border border-slate-700 text-slate-200" aria-label="القائمة">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
     </div>
-</div>
 
-<div id="app-container" style="display:none; width:100%; height:100%;">
-    
-    <div class="sidebar">
-        <div style="text-align:center; margin-bottom:20px;">
-            <h3 id="u-name" style="color:var(--accent)">مستخدم</h3>
-            <span id="u-role" style="background:#374151; padding:2px 10px; border-radius:10px; font-size:0.8rem;"></span>
-        </div>
-
-        <div class="menu-item active" onclick="app.nav('dashboard')"><i class="fas fa-home"></i> الرئيسية</div>
-        <div class="menu-item" onclick="app.nav('chat')"><i class="fas fa-comments"></i> مركز الدردشة</div>
-        
-        <div id="staff-menu" style="display:none;">
-            <div class="menu-item" onclick="app.nav('grades')"><i class="fas fa-edit"></i> رصد الدرجات</div>
-            <div class="menu-item" onclick="app.nav('notes')"><i class="fas fa-sticky-note"></i> سجل السلوك</div>
-        </div>
-        
-        <div id="admin-menu" style="display:none;">
-            <div class="menu-item" onclick="app.nav('users')"><i class="fas fa-users-cog"></i> إدارة الحسابات</div>
-            <div class="menu-item" onclick="app.nav('settings')"><i class="fas fa-database"></i> النسخ والبيانات</div>
-        </div>
-
-        <div id="student-menu" style="display:none;">
-            <div class="menu-item" onclick="app.nav('my-result')"><i class="fas fa-certificate"></i> شهادتي</div>
-        </div>
-
-        <button class="btn btn-danger" onclick="location.reload()" style="margin-top:auto;"><i class="fas fa-sign-out-alt"></i> خروج</button>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-sky-400/10 bg-arctic-900/95 backdrop-blur-xl px-4 py-4 space-y-2 text-sm font-semibold">
+      <a href="#home" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-sky-500/10 text-slate-100">الرئيسية</a>
+      <a href="#products" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-sky-500/10 text-slate-100">منتجاتنا</a>
+      <a href="#benefits" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-sky-500/10 text-slate-100">ليش Ice Bath؟</a>
+      <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-sky-500/10 text-slate-100">تواصل معنا</a>
     </div>
+  </header>
 
-    <div class="main-content">
-        <div class="top-bar">
-            <h3 id="page-title">الرئيسية</h3>
-            <div><i class="fas fa-bell" style="color:var(--accent)"></i></div>
+  <main class="relative z-10">
+    <!-- Hero Section -->
+    <section id="home" class="relative bg-grid pt-10 pb-16 sm:pt-16 sm:pb-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Hero Copy -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+          <div class="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/10 px-4 py-1.5 text-xs sm:text-sm font-bold text-sky-300">
+            <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+            أول متجر عراقي لأحواض الـ Ice Bath
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.18] ice-text-gradient">
+            استعد بقوة ..<br class="hidden sm:inline" /> وارتاح بسرعة
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            حوض الـ Ice Bath الأصلي يوصلك بيتك. تعافي أسرع، تركيز أوضح، وقوة تحمّل حقيقية — كل هذا بغطسة وحدة، بدون لا سفرات ولا نوادي رياضية.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
+            <a href="#products" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-sky-400 to-cyan-300 hover:from-sky-300 hover:to-cyan-200 text-slate-950 font-black px-8 py-3.5 shadow-xl shadow-sky-500/25 transition">
+              اختار حوضك
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#benefits" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl glass-panel hover:border-sky-400/50 text-white font-bold px-8 py-3.5 transition">
+              تعرف على الفوائد
+            </a>
+          </div>
+
+          <!-- Trust Pills -->
+          <div class="pt-4 grid grid-cols-3 gap-3 max-w-lg mx-auto lg:mx-0">
+            <div class="glass-panel rounded-xl p-3 text-center">
+              <div class="text-sky-300 font-black text-lg sm:text-xl">18</div>
+              <div class="text-[11px] sm:text-xs text-slate-300">محافظة مشمولة</div>
+            </div>
+            <div class="glass-panel rounded-xl p-3 text-center">
+              <div class="text-sky-300 font-black text-lg sm:text-xl">مجاني</div>
+              <div class="text-[11px] sm:text-xs text-slate-300">توصيل لكل العراق</div>
+            </div>
+            <div class="glass-panel rounded-xl p-3 text-center">
+              <div class="text-sky-300 font-black text-lg sm:text-xl">د.ع</div>
+              <div class="text-[11px] sm:text-xs text-slate-300">الدفع عند الاستلام</div>
+            </div>
+          </div>
         </div>
 
-        <div id="p-dashboard" class="page-section active-section">
-            <h1>👋 أهلاً بك في نظام شط العرب</h1>
-            <div style="display:flex; gap:20px; flex-wrap:wrap; margin-top:20px;">
-                <div style="flex:1; background:#374151; padding:20px; border-radius:10px;">
-                    <h3><i class="fas fa-bullhorn"></i> آخر التبليغات</h3>
-                    <div id="latest-announce" style="font-size:0.9rem; opacity:0.8;">لا توجد تبليغات جديدة</div>
+        <!-- Interactive Temperature Recovery Widget -->
+        <div class="lg:col-span-5">
+          <div class="glass-panel rounded-3xl p-6 sm:p-8 relative overflow-hidden ice-glow">
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <h2 class="text-lg font-extrabold text-white">مؤشر حرارة الاستشفاء</h2>
+                <p class="text-xs text-slate-400 mt-0.5">اسحب المؤشر لتجربة منطقة الغطسة الباردة</p>
+              </div>
+              <span id="tempZoneBadge" class="rounded-full px-3 py-1 text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30">
+                حرارة الجسم العادية
+              </span>
+            </div>
+
+            <!-- Temperature Ring Display -->
+            <div class="relative flex items-center justify-center my-6">
+              <div id="tempGlowRing" class="w-48 h-48 sm:w-56 sm:h-56 rounded-full border-4 border-sky-400/30 flex flex-col items-center justify-center bg-gradient-to-b from-arctic-700/80 to-arctic-950/90 shadow-inner transition-all duration-300">
+                <div class="text-xs font-bold tracking-widest text-sky-300/80 uppercase mb-1">Cold Plunge Zone</div>
+                <div class="flex items-baseline gap-1">
+                  <span id="tempValue" class="text-6xl font-black text-white tabular-nums">34</span>
+                  <span class="text-2xl font-bold text-sky-400">°C</span>
                 </div>
-                <div style="flex:1; background:#374151; padding:20px; border-radius:10px;">
-                    <h3><i class="fas fa-trophy"></i> الطالب الأول</h3>
-                    <div id="top-student-name" style="color:var(--accent); font-size:1.2rem; font-weight:bold;">-</div>
-                </div>
+                <div id="tempDuration" class="mt-2 text-xs text-slate-300 font-semibold">جاهز للبدء</div>
+              </div>
             </div>
+
+            <!-- Slider -->
+            <div class="space-y-3">
+              <input id="tempSlider" type="range" min="3" max="34" value="34" class="temp-slider" aria-label="درجة الحرارة" />
+              <div class="flex justify-between text-[11px] font-bold text-slate-400">
+                <span class="text-sky-300">3°C أقصى تحدي</span>
+                <span class="text-cyan-300">10°C مثالي</span>
+                <span class="text-amber-300">34°C بداية</span>
+              </div>
+            </div>
+
+            <!-- Dynamic Phase Description -->
+            <div class="mt-6 rounded-2xl bg-arctic-950/70 border border-sky-400/15 p-4 flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-300 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2v12m0 0a3 3 0 1 0 3 3 3 3 0 0 0-3-3z" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <div id="phaseTitle" class="text-sm font-extrabold text-white">وضع الاستعداد قبل الغطسة</div>
+                <p id="phaseDesc" class="text-xs text-slate-300 mt-1 leading-relaxed">
+                  درجة حرارة سطح الجسم الطبيعية. انزل بالمؤشر إلى منطقة 3°C – 15°C لاكتشاف تأثير الماء البارد على التعافي والتركيز.
+                </p>
+              </div>
+            </div>
+
+            <!-- Quick preset buttons -->
+            <div class="mt-4 grid grid-cols-3 gap-2">
+              <button type="button" onclick="setTemp(34)" class="rounded-xl py-2 text-xs font-bold bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">34°C طبيعي</button>
+              <button type="button" onclick="setTemp(12)" class="rounded-xl py-2 text-xs font-bold bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border border-sky-400/30 transition">12°C استشفاء</button>
+              <button type="button" onclick="setTemp(4)" class="rounded-xl py-2 text-xs font-bold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border border-cyan-400/30 transition">4°C محترفين</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 sm:py-24 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="text-sky-400 text-sm font-bold tracking-wide">منتجاتنا</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">اختار حوضك</h2>
+            <p class="text-slate-400 text-sm mt-2">الأسعار المعروضة بالدينار العراقي (د.ع) — قابلة للتعديل بسهولة من إعدادات الموقع.</p>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="inline-flex flex-wrap gap-2 p-1.5 rounded-2xl glass-panel self-start md:self-auto" role="tablist">
+            <button type="button" data-filter="all" class="filter-btn active rounded-xl px-4 py-2 text-xs sm:text-sm font-bold bg-sky-400 text-slate-950 transition">الكل</button>
+            <button type="button" data-filter="tubs" class="filter-btn rounded-xl px-4 py-2 text-xs sm:text-sm font-bold text-slate-200 hover:bg-white/5 transition">أحواض Ice Bath</button>
+            <button type="button" data-filter="gear" class="filter-btn rounded-xl px-4 py-2 text-xs sm:text-sm font-bold text-slate-200 hover:bg-white/5 transition">مستلزمات رياضية</button>
+          </div>
         </div>
 
-        <div id="p-chat" class="page-section">
-            <div style="display:flex; gap:10px; margin-bottom:10px;">
-                <button class="btn" style="width:auto" onclick="app.setRoom('general')">العامة</button>
-                <button class="btn" style="width:auto" onclick="app.setRoom('announce')">التبليغات</button>
-                <button class="btn" style="width:auto" onclick="app.setRoom('staff')" id="btn-staff-chat">غرفة الأساتذة</button>
-            </div>
-            <h4 id="room-name" style="color:var(--accent)">الدردشة العامة</h4>
-            <div id="chat-display" class="chat-box"></div>
-            <div style="display:flex; gap:10px;">
-                <input type="text" id="chat-input" placeholder="اكتب رسالة...">
-                <button class="btn" style="width:100px; margin:0;" onclick="app.sendMsg()"><i class="fas fa-paper-plane"></i></button>
-            </div>
+        <!-- Products Grid (Exact 8 products only) -->
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="py-16 sm:py-24 relative bg-arctic-800/40 border-y border-sky-400/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-sky-400 text-sm font-bold">ليش الـ Ice Bath؟</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">فوائد الـ Ice Bath</h2>
+          <p class="text-slate-300 text-sm sm:text-base mt-3">
+            تجربة بسيطة يومياً تعطيك فرق واضح في الأداء الرياضي والطاقة الذهنية.
+          </p>
         </div>
 
-        <div id="p-grades" class="page-section">
-            <h3>رصد الدرجات</h3>
-            <input type="text" id="g-st" placeholder="اسم الطالب الثلاثي (الموجود في النظام)">
-            <select id="g-sub">
-                <option>إسلامية</option><option>عربي</option><option>إنكليزي</option><option>رياضيات</option>
-                <option>فيزياء</option><option>كيمياء</option><option>أحياء</option><option>حاسوب</option>
-                <option>جرائم حزب البعث</option>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          <!-- Benefit 1 -->
+          <div class="glass-panel rounded-2xl p-6 hover:border-sky-400/40 transition group">
+            <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/25 flex items-center justify-center text-sky-300 mb-5 group-hover:scale-105 transition">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-white mb-2">تعافي عضلي أسرع</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              يقلل الالتهاب والتعب بعد التمرين، ويسرّع رجوع عضلاتك لوضعها الطبيعي.
+            </p>
+          </div>
+
+          <!-- Benefit 2 -->
+          <div class="glass-panel rounded-2xl p-6 hover:border-sky-400/40 transition group">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/25 flex items-center justify-center text-cyan-300 mb-5 group-hover:scale-105 transition">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3 3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-white mb-2">تركيز ووضوح ذهني</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              الماء البارد يصحّي جسمك وعقلك فوراً، ويرفع مستوى اليقظة والانتباه.
+            </p>
+          </div>
+
+          <!-- Benefit 3 -->
+          <div class="glass-panel rounded-2xl p-6 hover:border-sky-400/40 transition group">
+            <div class="w-12 h-12 rounded-2xl bg-blue-500/15 border border-blue-400/25 flex items-center justify-center text-blue-300 mb-5 group-hover:scale-105 transition">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-white mb-2">دورة دموية أقوى وأحسن</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              التعرض المنتظم للبرد يقوّي جهاز المناعة ويحسّن الدورة الدموية بشكل ملحوظ.
+            </p>
+          </div>
+
+          <!-- Benefit 4 -->
+          <div class="glass-panel rounded-2xl p-6 hover:border-sky-400/40 transition group">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-400/25 flex items-center justify-center text-indigo-300 mb-5 group-hover:scale-105 transition">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2l7 4v6c0 5-3.5 9.5-7 10-3.5-.5-7-5-7-10V6l7-4z" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-white mb-2">قوة تحمل ذهنية</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              كل نزلة بالحوض تدرّب عقلك يتحمل الضغط، وتبني انضباط حقيقي يوم بعد يوم.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 sm:py-24 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-panel rounded-3xl p-8 sm:p-12">
+          <div class="text-center max-w-xl mx-auto mb-10">
+            <span class="text-sky-400 text-sm font-bold">نحن هنا لمساعدتك</span>
+            <h2 class="text-3xl font-black text-white mt-1">تواصل معنا</h2>
+            <p class="text-slate-300 text-sm mt-2">
+              عندك سؤال عن المقاسات أو التوصيل؟ تواصل ويانا مباشرة وفريقنا يرد عليك بأسرع وقت.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- WhatsApp -->
+            <a href="#contact" class="rounded-2xl bg-arctic-950/70 border border-sky-400/15 hover:border-emerald-400/40 p-6 text-center transition group">
+              <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center mb-4 group-hover:scale-105 transition">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+              </div>
+              <div class="font-extrabold text-white">واتساب</div>
+              <div class="text-xs text-slate-400 mt-1" dir="ltr">+964 7XX XXX XXXX</div>
+              <div class="text-[11px] text-emerald-300 mt-2 font-semibold">جاهز للتحديث برقم المتجر</div>
+            </a>
+
+            <!-- Instagram -->
+            <a href="#contact" class="rounded-2xl bg-arctic-950/70 border border-sky-400/15 hover:border-pink-400/40 p-6 text-center transition group">
+              <div class="w-12 h-12 mx-auto rounded-2xl bg-pink-500/15 text-pink-300 flex items-center justify-center mb-4 group-hover:scale-105 transition">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="5"/>
+                  <circle cx="12" cy="12" r="4"/>
+                  <circle cx="17.5" cy="6.5" r="1"/>
+                </svg>
+              </div>
+              <div class="font-extrabold text-white">إنستغرام</div>
+              <div class="text-xs text-slate-400 mt-1" dir="ltr">@icebath.iraq</div>
+              <div class="text-[11px] text-pink-300 mt-2 font-semibold">تابع آخر العروض والتجهيزات</div>
+            </a>
+
+            <!-- Phone -->
+            <a href="#contact" class="rounded-2xl bg-arctic-950/70 border border-sky-400/15 hover:border-sky-400/40 p-6 text-center transition group">
+              <div class="w-12 h-12 mx-auto rounded-2xl bg-sky-500/15 text-sky-300 flex items-center justify-center mb-4 group-hover:scale-105 transition">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.77.63 2.6a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.83.3 1.7.51 2.6.63A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </div>
+              <div class="font-extrabold text-white">اتصال مباشر</div>
+              <div class="text-xs text-slate-400 mt-1" dir="ltr">07XX XXX XXXX</div>
+              <div class="text-[11px] text-sky-300 mt-2 font-semibold">توصيل مجاني لجميع المحافظات</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-sky-400/10 bg-arctic-950/90 py-10 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+      <div>
+        <div class="font-black text-white text-lg">ICEBATH.IRAQ — أول متجر عراقي لأحواض الـ Ice Bath</div>
+        <div class="text-xs text-slate-400 mt-1">توصيل مجاني لجميع محافظات العراق الـ 18</div>
+      </div>
+      <div class="text-xs text-slate-400 font-medium">
+        © 2026 ICEBATH.IRAQ — جميع الحقوق محفوظة
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="rounded-2xl bg-arctic-800/95 border border-sky-400/40 px-5 py-3 shadow-2xl flex items-center gap-2.5 text-sm font-bold text-white backdrop-blur-xl">
+      <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+      <span id="toastText">تمت الإضافة إلى السلة</span>
+    </div>
+  </div>
+
+  <!-- Product Details Modal -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closeProductModal()"></div>
+    <div class="relative w-full max-w-2xl glass-panel rounded-3xl overflow-hidden shadow-2xl border border-sky-400/25 max-h-[90vh] flex flex-col">
+      <button type="button" onclick="closeProductModal()" class="absolute top-4 left-4 z-10 w-9 h-9 rounded-full bg-arctic-950/80 border border-slate-700 hover:border-sky-400 text-slate-200 flex items-center justify-center transition" aria-label="إغلاق">
+        ✕
+      </button>
+
+      <div id="modalBody" class="overflow-y-auto p-6 sm:p-8">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart & Checkout Drawer -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div id="cartBackdrop" class="drawer-backdrop absolute inset-0 bg-black/70 backdrop-blur-sm opacity-0" onclick="closeCart()"></div>
+    <aside id="cartPanel" class="drawer-panel absolute top-0 left-0 h-full w-full max-w-md bg-arctic-900 border-r border-sky-400/20 shadow-2xl flex flex-col -translate-x-full">
+      <!-- Drawer Header -->
+      <div class="p-5 border-b border-sky-400/15 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-300 flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 6h15l-1.5 9h-12z" stroke-linejoin="round"/>
+              <path d="M6 6L5 3H2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-lg font-black text-white">سلة الطلب</h2>
+            <p class="text-[11px] text-slate-400">توصيل مجاني لجميع أنحاء العراق</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeCart()" class="w-9 h-9 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 flex items-center justify-center transition" aria-label="إغلاق السلة">✕</button>
+      </div>
+
+      <!-- Drawer Content -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <!-- Items container -->
+        <div id="cartItemsContainer" class="space-y-3"></div>
+
+        <!-- Total -->
+        <div id="cartSummaryBox" class="hidden rounded-2xl bg-arctic-950/75 border border-sky-400/15 p-4 space-y-2">
+          <div class="flex justify-between text-xs text-slate-400">
+            <span>التوصيل</span>
+            <span class="text-emerald-300 font-bold">مجاني</span>
+          </div>
+          <div class="flex justify-between text-base font-black text-white pt-2 border-t border-slate-800">
+            <span>الإجمالي</span>
+            <span id="cartTotalText" class="text-sky-300">0 د.ع</span>
+          </div>
+        </div>
+
+        <!-- Checkout Form -->
+        <form id="checkoutForm" class="hidden space-y-3.5 pt-2">
+          <h3 class="text-sm font-extrabold text-white">معلومات التوصيل</h3>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">الاسم الكامل *</label>
+            <input id="custName" type="text" placeholder="مثال: أحمد علي" class="w-full rounded-xl bg-arctic-950 border border-slate-700 focus:border-sky-400 outline-none px-3.5 py-2.5 text-sm text-white placeholder-slate-500 transition" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">رقم الهاتف *</label>
+            <input id="custPhone" type="tel" placeholder="07XX XXX XXXX" dir="ltr" class="w-full text-right rounded-xl bg-arctic-950 border border-slate-700 focus:border-sky-400 outline-none px-3.5 py-2.5 text-sm text-white placeholder-slate-500 transition" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">المحافظة *</label>
+            <select id="custGov" class="w-full rounded-xl bg-arctic-950 border border-slate-700 focus:border-sky-400 outline-none px-3.5 py-2.5 text-sm text-white transition">
+              <option value="">اختر المحافظة...</option>
+              <option>بغداد</option>
+              <option>البصرة</option>
+              <option>الموصل</option>
+              <option>أربيل</option>
+              <option>النجف</option>
+              <option>كربلاء</option>
+              <option>السليمانية</option>
+              <option>الأنبار</option>
+              <option>ذي قار</option>
+              <option>دهوك</option>
+              <option>كركوك</option>
+              <option>ديالى</option>
+              <option>ميسان</option>
+              <option>صلاح الدين</option>
+              <option>واسط</option>
+              <option>المثنى</option>
+              <option>القادسية</option>
+              <option>بابل</option>
             </select>
-            <div style="display:grid; grid-template-columns: repeat(5,1fr); gap:5px;">
-                <input type="number" id="sc1" placeholder="ش1"><input type="number" id="sc2" placeholder="ش2">
-                <input type="number" id="sc3" placeholder="نصف"><input type="number" id="sc4" placeholder="ف2-1">
-                <input type="number" id="sc5" placeholder="ف2-2">
-            </div>
-            <button class="btn" onclick="app.saveGrade()">حفظ الدرجة</button>
-        </div>
+          </div>
 
-        <div id="p-notes" class="page-section">
-            <h3>سجل ملاحظات الطالب</h3>
-            <input type="text" id="n-st" placeholder="اسم الطالب">
-            <textarea id="n-txt" placeholder="اكتب الملاحظة (سلوك، غياب، تقييم)..."></textarea>
-            <button class="btn" onclick="app.addNote()">إضافة م��احظة للسجل</button>
-            <hr style="border-color:#374151; margin:20px 0;">
-            <h4>سجل الملاحظات السابق:</h4>
-            <div id="notes-list"></div>
-        </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">العنوان التفصيلي / ملاحظات</label>
+            <textarea id="custNotes" rows="2" placeholder="المنطقة، أقرب نقطة دالة، أو أي ملاحظة..." class="w-full rounded-xl bg-arctic-950 border border-slate-700 focus:border-sky-400 outline-none px-3.5 py-2.5 text-sm text-white placeholder-slate-500 transition resize-none"></textarea>
+          </div>
 
-        <div id="p-users" class="page-section">
-            <h3>إضافة مستخدم جديد</h3>
-            <input type="text" id="u-new-name" placeholder="الاسم الكامل">
-            <input type="text" id="u-new-user" placeholder="User (للدخول)">
-            <input type="text" id="u-new-pass" placeholder="Pass">
-            <select id="u-new-role"><option value="student">طالب</option><option value="teacher">مدرس</option></select>
-            <button class="btn" onclick="app.addUser()">إنشاء حساب</button>
-            <div id="users-list" style="margin-top:20px;"></div>
-        </div>
+          <div id="checkoutError" class="hidden rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-200 text-xs font-bold px-3.5 py-2.5"></div>
 
-        <div id="p-settings" class="page-section">
-            <h3>💾 النسخ الاحتياطي للنظام</h3>
-            <p>قم بتحميل ملف البيانات لحفظه في جهازك، واستخدمه لاسترجاع النظام في حال مسح المتصفح.</p>
-            <button class="btn" onclick="app.exportData()" style="background:#10b981;">📥 تحميل نسخة احتياطية (ملف)</button>
-            <hr>
-            <h3>♻️ استرجاع البيانات</h3>
-            <input type="file" id="import-file" style="background:#374151">
-            <button class="btn" onclick="app.importData()" style="background:#3b82f6;">استرجاع البيانات من ملف</button>
-            <hr>
-            <button class="btn btn-danger" onclick="app.resetSystem()">⚠️ تصفير المصنع (حذف كل شيء)</button>
-        </div>
+          <button type="submit" class="w-full rounded-xl bg-gradient-to-l from-sky-400 to-cyan-300 hover:from-sky-300 hover:to-cyan-200 text-slate-950 font-black py-3.5 shadow-xl shadow-sky-500/20 transition">
+            إتمام الطلب
+          </button>
+        </form>
+      </div>
+    </aside>
+  </div>
 
-        <div id="p-my-result" class="page-section">
-            <div id="cert-print" style="background:white; color:black; padding:30px; border:10px double var(--primary);">
-                <div style="text-align:center; border-bottom:2px solid black; padding-bottom:10px;">
-                    <h2>جمهورية العراق - وزارة التربية</h2>
-                    <h3>مدارس شط العرب النموذجية</h3>
-                    <p>وثيقة درجات للعام الدراسي 2025-2026</p>
-                </div>
-                <h3 id="cert-name" style="margin-top:20px;">الطالب: </h3>
-                <table style="width:100%; border:1px solid black; margin-top:20px;">
-                    <thead><tr style="background:#eee;"><th>المادة</th><th>الدرجات (5 أشهر)</th><th>المعدل</th></tr></thead>
-                    <tbody id="cert-body"></tbody>
-                </table>
-                <div style="margin-top:30px; display:flex; justify-content:space-between;">
-                    <strong>ملاحظات الإدارة:</strong>
-                    <div id="cert-notes-area"></div>
-                </div>
-            </div>
-            <button class="btn" onclick="app.printCert()">طباعة PDF</button>
-        </div>
+  <!-- Order Confirmation Modal -->
+  <div id="orderConfirmModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeOrderConfirm()"></div>
+    <div class="relative w-full max-w-md glass-panel rounded-3xl p-7 text-center border border-sky-400/30 shadow-2xl">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-3xl mb-4">
+        🎉
+      </div>
+      <h3 class="text-2xl font-black text-white">تم استلام طلبك! 🎉</h3>
+      <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+        راح نتواصل معك قريباً لتأكيد الطلب وتحديد موعد التوصيل.
+      </p>
 
+      <div id="orderConfirmDetails" class="mt-5 rounded-2xl bg-arctic-950/80 border border-sky-400/15 p-4 text-right text-xs space-y-2 text-slate-300"></div>
+
+      <button type="button" onclick="closeOrderConfirm()" class="mt-6 w-full rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-black py-3 transition">
+        العودة للمتجر
+      </button>
     </div>
-</div>
+  </div>
 
-<script type="module">
-    // Firebase modular imports (CDN)
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js';
-    import { getAnalytics } from 'https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics.js';
-    import { getStorage, ref, uploadString, getDownloadURL } from 'https://www.gstatic.com/firebasejs/9.23.0/firebase-storage.js';
+  <script>
+    // =========================================================
+    // 1. EXACT PRODUCTS DATA (Do NOT add extra products)
+    // ملاحظة: الأسعار أدناه تجريبية (Demo) ويمكن تعديلها بسهولة
+    // =========================================================
+    const PRODUCTS = [
+      {
+        id: 'giant-tub',
+        name: 'الحجم العملاق',
+        category: 'tubs',
+        price: 165000, // Demo price (د.ع) - editable
+        inStock: false,
+        badge: 'نفذت الكمية',
+        shortDesc: 'حوض Ice Bath متنقل بحجم عملاق يمنحك مساحة مريحة للغطس الكامل والاستشفاء العميق.',
+        highlights: ['تصميم متنقل معزول حرارياً', 'مساحة واسعة للرياضيين', 'مناسب للحدائق والبيت'],
+        svgType: 'giant'
+      },
+      {
+        id: 'round-tub',
+        name: 'الحجم الدائري',
+        category: 'tubs',
+        price: 95000, // Demo price (د.ع) - editable
+        inStock: true,
+        badge: 'متوفر الآن',
+        shortDesc: 'الحوض الدائري العملي للاستشفاء اليومي في البيت بدون الحاجة لمساحة كبيرة.',
+        highlights: ['سهل التركيب والتخزين', 'عزل يحافظ على برودة الماء', 'توصيل مجاني لجميع المحافظات'],
+        svgType: 'round'
+      },
+      {
+        id: 'medium-tub',
+        name: 'حجم المتوسط',
+        category: 'tubs',
+        price: 115000, // Demo price (د.ع) - editable
+        inStock: false,
+        badge: 'نفذت الكمية',
+        shortDesc: 'مقاس متوازن يجمع بين الراحة وسهولة وضعه في أي زاوية بالمنزل.',
+        highlights: ['تصميم خفيف ومتين', 'مناسب للاستخدام اليومي', 'سهولة تصريف المياه'],
+        svgType: 'medium'
+      },
+      {
+        id: 'portable-150',
+        name: 'بانيو متنقل العملاق حجم 150 cm',
+        category: 'tubs',
+        price: 155000, // Demo price (د.ع) - editable
+        inStock: false,
+        badge: 'نفذت الكمية',
+        shortDesc: 'بانيو متنقل بطول 150 سم يتيح لك التمدد الكامل خلال جلسات الماء البارد.',
+        highlights: ['طول 150 سم عملي', 'جدران متعددة الطبقات', 'قابل للطي بعد الاستخدام'],
+        svgType: 'bath150'
+      },
+      {
+        id: 'portable-120',
+        name: 'بانيو متنقل حجم 120 ( عرض خاص )',
+        category: 'tubs',
+        price: 120000, // Demo price (د.ع) - editable
+        inStock: false,
+        badge: 'نفذت الكمية',
+        specialTag: 'عرض خاص',
+        shortDesc: 'بانيو متنقل بطول 120 سم ضمن العرض الخاص — خيار مثالي للاستشفاء المنزلي.',
+        highlights: ['حجم 120 سم متوازن', 'مناسب للشقق والبيوت', 'عرض خاص لفترة محدودة'],
+        svgType: 'bath120'
+      },
+      {
+        id: 'portable-100-bf',
+        name: 'بانيو متنقل حجم 100 (عرض blackfriday)',
+        category: 'tubs',
+        price: 89000, // Demo price (د.ع) - editable
+        inStock: true,
+        badge: 'عرض Black Friday',
+        specialTag: 'Black Friday',
+        shortDesc: 'بانيو متنقل بطول 100 سم ضمن عرض Black Friday الحصري — جاهز للطلب والتوصيل المجاني.',
+        highlights: ['مقاس 100 سم اقتصادي للمساحة', 'عزل حراري عملي', 'سعر عرض Black Friday'],
+        svgType: 'bath100'
+      },
+      {
+        id: 'weights-bag-women',
+        name: 'جنطة اوزان نسائية',
+        category: 'gear',
+        price: 45000, // Demo price (د.ع) - editable
+        inStock: true,
+        badge: 'متوفر الآن',
+        shortDesc: 'جنطة أوزان نسائية أنيقة وعملية لحمل مستلزمات التمرين والنادي بكل سهولة.',
+        highlights: ['خامة متينة وخفيفة', 'مساحة منظمة للأوزان والمستلزمات', 'مناسبة للجم والتمارين اليومية'],
+        svgType: 'bag'
+      },
+      {
+        id: 'gym-set-women',
+        name: 'طقم نسائي للجم',
+        category: 'gear',
+        price: 38000, // Demo price (د.ع) - editable
+        inStock: true,
+        badge: 'متوفر الآن',
+        shortDesc: 'طقم رياضي نسائي مريح وعصري للجم والتمارين اليومية بخامة مرنة وعالية الجودة.',
+        highlights: ['قماش مرن يسمح بالتهوية', 'مناسب لمختلف التمارين', 'تصميم عصري وأنيق'],
+        svgType: 'gymset'
+      }
+    ];
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyDjps8vgN3n-TlvJBUW87u_zjhkO_hxCJE",
-      authDomain: "shatt-school.firebaseapp.com",
-      databaseURL: "https://shatt-school-default-rtdb.firebaseio.com",
-      projectId: "shatt-school",
-      storageBucket: "shatt-school.firebasestorage.app",
-      messagingSenderId: "484274570535",
-      appId: "1:484274570535:web:8e780b61c5975ee8e2d502",
-      measurementId: "G-LBJHS61HSH"
-    };
+    // =========================================================
+    // 2. CUSTOM SVG PRODUCT ARTWORK (Zero broken images)
+    // =========================================================
+    function getProductSVG(type, inStock) {
+      const opacityClass = inStock ? '' : 'opacity-65 grayscale-[35%]';
+      switch (type) {
+        case 'round':
+          return `
+            <svg viewBox="0 0 240 160" class="w-full h-full ${opacityClass}" fill="none">
+              <defs>
+                <linearGradient id="iceGradR" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#0B1320" stop-opacity="0.9"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="120" cy="128" rx="64" ry="14" fill="#38BDF8" opacity="0.14"/>
+              <path d="M64 60 C64 46, 176 46, 176 60 L170 118 C170 132, 70 132, 70 118 Z" fill="url(#iceGradR)" stroke="#7DD3FC" stroke-width="2.2"/>
+              <ellipse cx="120" cy="60" rx="56" ry="14" fill="#0EA5E9" fill-opacity="0.28" stroke="#BAE6FD" stroke-width="2"/>
+              <ellipse cx="120" cy="60" rx="44" ry="9" fill="#38BDF8" fill-opacity="0.35"/>
+              <path d="M98 58 q10 -6 20 0 t22 0" stroke="#E0F2FE" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+              <rect x="100" y="84" width="40" height="10" rx="5" fill="#0B1320" stroke="#38BDF8" stroke-width="1.2"/>
+              <text x="120" y="92" text-anchor="middle" fill="#BAE6FD" font-size="6.5" font-weight="bold">ICEBATH</text>
+            </svg>`;
+        case 'giant':
+        case 'bath150':
+          return `
+            <svg viewBox="0 0 240 160" class="w-full h-full ${opacityClass}" fill="none">
+              <ellipse cx="120" cy="128" rx="84" ry="13" fill="#38BDF8" opacity="0.12"/>
+              <rect x="34" y="64" width="172" height="58" rx="22" fill="#0F1D32" stroke="#7DD3FC" stroke-width="2.2"/>
+              <ellipse cx="120" cy="66" rx="82" ry="13" fill="#0EA5E9" fill-opacity="0.25" stroke="#BAE6FD" stroke-width="2"/>
+              <path d="M62 66 Q90 58 120 66 T178 66" stroke="#E0F2FE" stroke-width="1.5" opacity="0.7"/>
+              <text x="120" y="100" text-anchor="middle" fill="#7DD3FC" font-size="11" font-weight="bold">${type === 'bath150' ? '150 CM' : 'XL PRO'}</text>
+            </svg>`;
+        case 'medium':
+        case 'bath120':
+        case 'bath100':
+          const label = type === 'bath120' ? '120 CM' : type === 'bath100' ? '100 CM' : 'MEDIUM';
+          return `
+            <svg viewBox="0 0 240 160" class="w-full h-full ${opacityClass}" fill="none">
+              <ellipse cx="120" cy="126" rx="74" ry="12" fill="#38BDF8" opacity="0.14"/>
+              <path d="M48 64 L192 64 L184 114 C182 124, 58 124, 56 114 Z" fill="#0F1D32" stroke="#7DD3FC" stroke-width="2.2"/>
+              <ellipse cx="120" cy="64" rx="72" ry="12" fill="#0EA5E9" fill-opacity="0.3" stroke="#BAE6FD" stroke-width="2"/>
+              <circle cx="90" cy="63" r="3" fill="#E0F2FE" opacity="0.6"/>
+              <circle cx="150" cy="65" r="2.5" fill="#E0F2FE" opacity="0.6"/>
+              <rect x="92" y="84" width="56" height="18" rx="6" fill="#060B14" stroke="#38BDF8" stroke-width="1.2"/>
+              <text x="120" y="96" text-anchor="middle" fill="#BAE6FD" font-size="9" font-weight="bold">${label}</text>
+            </svg>`;
+        case 'bag':
+          return `
+            <svg viewBox="0 0 240 160" class="w-full h-full ${opacityClass}" fill="none">
+              <ellipse cx="120" cy="130" rx="58" ry="10" fill="#38BDF8" opacity="0.15"/>
+              <path d="M90 62 C90 36, 150 36, 150 62" stroke="#7DD3FC" stroke-width="4" stroke-linecap="round"/>
+              <rect x="64" y="60" width="112" height="62" rx="18" fill="#102038" stroke="#7DD3FC" stroke-width="2.2"/>
+              <path d="M64 84 H176" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="4 4"/>
+              <circle cx="120" cy="84" r="7" fill="#38BDF8"/>
+              <circle cx="120" cy="84" r="3" fill="#060B14"/>
+              <text x="120" y="109" text-anchor="middle" fill="#BAE6FD" font-size="8.5" font-weight="bold">GYM BAG</text>
+            </svg>`;
+        case 'gymset':
+          return `
+            <svg viewBox="0 0 240 160" class="w-full h-full ${opacityClass}" fill="none">
+              <ellipse cx="120" cy="130" rx="58" ry="10" fill="#38BDF8" opacity="0.14"/>
+              <path d="M84 44 L106 36 L120 50 L134 36 L156 44 L164 68 L146 74 L144 62 L144 90 L96 90 L96 62 L94 74 L76 68 Z" fill="#102038" stroke="#7DD3FC" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M96 94 H144 L152 128 H128 L120 108 L112 128 H88 Z" fill="#0F1D32" stroke="#38BDF8" stroke-width="2" stroke-linejoin="round"/>
+            </svg>`;
+        default:
+          return '';
+      }
+    }
 
-    // Initialize Firebase
-    const firebaseApp = initializeApp(firebaseConfig);
-    try { var analytics = getAnalytics(firebaseApp); } catch(e){ /* Analytics may fail on some hosts */ }
-    const storage = getStorage(firebaseApp);
+    // Format IQD Currency
+    function formatIQD(amount) {
+      return amount.toLocaleString('en-US') + ' د.ع';
+    }
 
-    const DB_NAME = 'ShattArabV5_DB';
+    // =========================================================
+    // 3. STATE & RENDER PRODUCTS
+    // =========================================================
+    let currentFilter = 'all';
+    let cart = [];
 
-    const app = {
-        data: { users: [], grades: {}, notes: {}, chats: { general:[], announce:[], staff:[] } },
-        currentUser: null,
-        currentRoom: 'general',
-        timer: null,
+    try {
+      const saved = localStorage.getItem('icebath_iraq_cart');
+      if (saved) cart = JSON.parse(saved);
+    } catch (e) {
+      cart = [];
+    }
 
-        init: function() {
-            const saved = localStorage.getItem(DB_NAME);
-            if(saved) {
-                this.data = JSON.parse(saved);
-            } else {
-                // بيانات أولية
-                this.data.users.push({name:'المدير العام', user:'admin', pass:'951357094', role:'admin'});
-                this.save();
-            }
-        },
+    function saveCart() {
+      try {
+        localStorage.setItem('icebath_iraq_cart', JSON.stringify(cart));
+      } catch (e) {}
+    }
 
-        save: function() {
-            localStorage.setItem(DB_NAME, JSON.stringify(this.data));
-        },
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      const filtered = currentFilter === 'all'
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category === currentFilter);
 
-        login: function() {
-            const u = document.getElementById('log-user').value;
-            const p = document.getElementById('log-pass').value;
-            const user = this.data.users.find(x => x.user === u && x.pass === p);
-            
-            if(user) {
-                this.currentUser = user;
-                document.getElementById('login-overlay').style.display = 'none';
-                document.getElementById('app-container').style.display = 'flex';
-                document.getElementById('u-name').innerText = user.name;
-                document.getElementById('u-role').innerText = user.role === 'admin' ? 'مدير' : (user.role === 'teacher' ? 'مدرس' : 'طالب');
-                
-                // صلاحيات القوائم
-                if(user.role === 'admin') document.getElementById('admin-menu').style.display = 'block';
-                if(['admin','teacher'].includes(user.role)) document.getElementById('staff-menu').style.display = 'block';
-                if(user.role === 'student') {
-                    document.getElementById('student-menu').style.display = 'block';
-                    document.getElementById('btn-staff-chat').style.display = 'none';
-                }
+      grid.innerHTML = filtered.map(product => {
+        const soldOut = !product.inStock;
+        return `
+          <article class="product-card glass-panel rounded-2xl overflow-hidden flex flex-col ${soldOut ? 'opacity-85' : ''}">
+            <!-- Visual Area -->
+            <div class="relative h-44 bg-gradient-to-b from-arctic-700/60 to-arctic-950/90 p-4 flex items-center justify-center border-b border-sky-400/10">
+              <div class="w-full h-full max-w-[220px]">
+                ${getProductSVG(product.svgType, product.inStock)}
+              </div>
 
-                this.nav('dashboard');
-                this.startChatLoop();
-            } else {
-                alert('خطأ في المعلومات');
-            }
-        },
+              <!-- Status Badge -->
+              <span class="absolute top-3 right-3 rounded-full px-3 py-1 text-[11px] font-extrabold ${
+                soldOut
+                  ? 'bg-rose-500/20 text-rose-300 border border-rose-400/35'
+                  : product.specialTag
+                    ? 'bg-amber-400/20 text-amber-300 border border-amber-300/40'
+                    : 'bg-sky-400/20 text-sky-200 border border-sky-300/35'
+              }">
+                ${product.badge}
+              </span>
+            </div>
 
-        nav: function(pageId) {
-            document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active-section'));
-            document.getElementById('p-'+pageId).classList.add('active-section');
-            document.querySelectorAll('.menu-item').forEach(el => el.classList.remove('active'));
-            try { event.currentTarget.classList.add('active'); } catch(e){}
-            
-            if(pageId === 'users') this.renderUsers();
-            if(pageId === 'my-result') this.renderCert();
-            if(pageId === 'dashboard') this.updateDashboard();
-        },
+            <!-- Card Body -->
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="text-base font-extrabold text-white leading-snug min-h-[44px]">${product.name}</h3>
+              <p class="text-xs text-slate-400 mt-1.5 line-clamp-2 leading-relaxed">${product.shortDesc}</p>
 
-        // --- إدارة المستخدمين ---
-        addUser: function() {
-            const name = document.getElementById('u-new-name').value;
-            const user = document.getElementById('u-new-user').value;
-            const pass = document.getElementById('u-new-pass').value;
-            const role = document.getElementById('u-new-role').value;
-            
-            if(this.data.users.find(x => x.user === user)) return alert('اسم المستخدم موجود مسبقاً');
-            
-            this.data.users.push({name, user, pass, role});
-            this.save();
-            alert('تم إنشاء الحساب');
-            this.renderUsers();
-        },
-
-        renderUsers: function() {
-            const list = document.getElementById('users-list');
-            list.innerHTML = this.data.users.map(u => 
-                `<div style="background:#374151; padding:10px; margin:5px 0; border-radius:5px; display:flex; justify-content:space-between;">
-                    <span>${u.name} (${u.role})</span>
-                    <span style="color:#f59e0b">${u.user}</span>
-                </div>`
-            ).join('');
-        },
-
-        // --- الدرجات والملاحظات ---
-        saveGrade: function() {
-            const st = document.getElementById('g-st').value;
-            const sub = document.getElementById('g-sub').value;
-            const scores = [1,2,3,4,5].map(i => document.getElementById('sc'+i).value);
-            
-            if(!this.data.grades[st]) this.data.grades[st] = {};
-            this.data.grades[st][sub] = scores;
-            this.save();
-            alert('تم الحفظ');
-        },
-
-        addNote: function() {
-            const st = document.getElementById('n-st').value;
-            const txt = document.getElementById('n-txt').value;
-            if(!st || !txt) return;
-
-            if(!this.data.notes[st]) this.data.notes[st] = [];
-            this.data.notes[st].push({
-                writer: this.currentUser.name,
-                text: txt,
-                date: new Date().toLocaleDateString('ar-IQ')
-            });
-            this.save();
-            alert('تمت إضافة الملاحظة للسجل');
-            
-            // تحديث العرض المباشر للملاحظات (تجريبي)
-            const list = document.getElementById('notes-list');
-            list.innerHTML = `<div class="note-card"><small>${new Date().toLocaleDateString()}</small><br>${txt}</div>` + list.innerHTML;
-        },
-
-        // --- الدردشة ---
-        setRoom: function(r) {
-            if(r === 'staff' && this.currentUser.role === 'student') return alert('غير مسموح');
-            this.currentRoom = r;
-            document.getElementById('room-name').innerText = r === 'general' ? 'العامة' : (r === 'announce' ? 'التبليغات' : 'الأساتذة');
-            this.renderChat();
-        },
-
-        sendMsg: function() {
-            const txt = document.getElementById('chat-input').value;
-            if(!txt) return;
-            if(this.currentRoom === 'announce' && this.currentUser.role === 'student') return alert('للمدير والمدرسين فقط');
-
-            this.data.chats[this.currentRoom].push({
-                user: this.currentUser.name,
-                role: this.currentUser.role,
-                text: txt,
-                time: new Date().toLocaleTimeString('ar-IQ')
-            });
-            if(this.data.chats[this.currentRoom].length > 50) this.data.chats[this.currentRoom].shift();
-            
-            this.save();
-            document.getElementById('chat-input').value = '';
-            this.renderChat();
-        },
-
-        renderChat: function() {
-            const div = document.getElementById('chat-display');
-            div.innerHTML = (this.data.chats[this.currentRoom] || []).map(m => `
-                <div class="msg ${m.user === this.currentUser.name ? 'me' : 'other'}">
-                    <div style="font-size:0.7rem; opacity:0.7">${m.user}</div>
-                    ${m.text}
+              <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between">
+                <div>
+                  <div class="text-[10px] text-slate-400">السعر</div>
+                  <div class="text-base font-black ${soldOut ? 'text-slate-400 line-through' : 'text-sky-300'}">${formatIQD(product.price)}</div>
                 </div>
-            `).join('');
-            div.scrollTop = div.scrollHeight;
-        },
+                <span class="text-[11px] font-bold text-emerald-300/90">توصيل مجاني</span>
+              </div>
 
-        startChatLoop: function() {
-            if(this.timer) clearInterval(this.timer);
-            this.timer = setInterval(() => {
-                // إعادة تحميل البيانات من الذاكرة لضمان التزامن بين التبويبات
-                const reloaded = JSON.parse(localStorage.getItem(DB_NAME));
-                if(reloaded) {
-                    this.data.chats = reloaded.chats;
-                    this.renderChat();
-                    
-                    // تحديث التبليغات في الرئيسية
-                    const anns = this.data.chats.announce;
-                    if(anns && anns.length > 0) {
-                        document.getElementById('latest-announce').innerText = anns[anns.length-1].text;
-                    }
-                }
-            }, 2000);
-        },
+              <!-- Actions -->
+              <div class="mt-4 grid grid-cols-2 gap-2">
+                ${soldOut ? `
+                  <button type="button" disabled class="col-span-2 rounded-xl py-2.5 text-xs font-extrabold bg-slate-800/70 text-slate-400 border border-slate-700 cursor-not-allowed">
+                    نفذت الكمية
+                  </button>
+                ` : `
+                  <button type="button" onclick="openProductModal('${product.id}')" class="rounded-xl py-2.5 text-xs font-bold bg-slate-800/90 hover:bg-slate-700 text-slate-100 border border-slate-700 transition">
+                    عرض التفاصيل
+                  </button>
+                  <button type="button" onclick="addToCart('${product.id}', 1)" class="rounded-xl py-2.5 text-xs font-black bg-sky-400 hover:bg-sky-300 text-slate-950 transition shadow-lg shadow-sky-500/20">
+                    أضف للسلة
+                  </button>
+                `}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
 
-        // --- الشهادة ---
-        renderCert: function() {
-            const stName = this.currentUser.name;
-            document.getElementById('cert-name').innerText = "الطالب: " + stName;
-            const grades = this.data.grades[stName] || {};
-            const tbody = document.getElementById('cert-body');
-            tbody.innerHTML = '';
-            
-            for(let sub in grades) {
-                const g = grades[sub];
-                let sum=0, c=0;
-                g.forEach(v => {if(v){sum+=parseFloat(v); c++}});
-                const avg = c>0 ? (sum/c).toFixed(1) : '-';
-                tbody.innerHTML += `
-                    <tr>
-                        <td style="color:black">${sub}</td>
-                        <td style="color:black">${g.join(' | ')}</td>
-                        <td style="font-weight:bold; color:black">${avg}</td>
-                    </tr>
-                `;
-            }
+    // Filter tabs logic
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-sky-400', 'text-slate-950');
+          b.classList.add('text-slate-200');
+        });
+        btn.classList.add('bg-sky-400', 'text-slate-950');
+        btn.classList.remove('text-slate-200');
+        renderProducts();
+      });
+    });
 
-            const notes = this.data.notes[stName] || [];
-            document.getElementById('cert-notes-area').innerHTML = notes.map(n => 
-                `<div>- ${n.text} (${n.date})</div>`
-            ).join('');
-        },
+    // =========================================================
+    // 4. PRODUCT DETAILS MODAL
+    // =========================================================
+    let modalQty = 1;
 
-        printCert: function() {
-            html2pdf().from(document.getElementById('cert-print')).save('Cert.pdf');
-        },
+    function openProductModal(id) {
+      const product = PRODUCTS.find(p => p.id === id);
+      if (!product || !product.inStock) return;
+      modalQty = 1;
 
-        updateDashboard: function() {
-            // منطق بسيط لإيجاد الطالب الأول (يمكن تطويره)
-            // هذا مجرد عرض تجريبي
-            document.getElementById('top-student-name').innerText = "جارٍ حساب النتائج...";
-        },
+      const modal = document.getElementById('productModal');
+      const body = document.getElementById('modalBody');
 
-        // --- النظام والنسخ الاحتياطي ---
-        exportData: function() {
-            const jsonData = JSON.stringify(this.data);
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(jsonData);
-            const node = document.createElement('a');
-            node.setAttribute("href", dataStr);
-            const filename = "shatt_backup_" + new Date().toISOString().replace(/[:.]/g,'-') + ".json";
-            node.setAttribute("download", filename);
-            document.body.appendChild(node);
-            node.click();
-            node.remove();
+      body.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+          <div class="h-52 rounded-2xl bg-gradient-to-b from-arctic-700/60 to-arctic-950 border border-sky-400/15 p-4 flex items-center justify-center">
+            ${getProductSVG(product.svgType, true)}
+          </div>
+          <div>
+            <span class="inline-block rounded-full px-3 py-1 text-[11px] font-bold bg-sky-400/15 text-sky-300 border border-sky-400/30 mb-3">${product.badge}</span>
+            <h3 class="text-xl font-black text-white">${product.name}</h3>
+            <div class="text-2xl font-black text-sky-300 mt-2">${formatIQD(product.price)}</div>
+            <p class="text-xs text-slate-300 leading-relaxed mt-3">${product.shortDesc}</p>
 
-            // رفع إلى Firebase Storage (نسخة سحابية)
-            try {
-                const storageRef = ref(storage, 'backups/' + filename);
-                // uploadString with 'raw' format
-                uploadString(storageRef, jsonData, 'raw').then((snapshot) => {
-                    return getDownloadURL(storageRef);
-                }).then((url) => {
-                    alert('تم تحميل النسخة السحابية بنجاح:\n' + url);
-                }).catch(err => {
-                    console.error('خطأ في رفع النسخة السحابية:', err);
-                    alert('تعذر رفع النسخة إلى السحابة. تحقق من إعدادات Firebase في المتصفح.');
-                });
-            } catch (e) {
-                console.error('Firebase upload error', e);
-            }
-        },
+            <ul class="mt-4 space-y-1.5 text-xs text-slate-200">
+              ${product.highlights.map(h => `
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                  ${h}
+                </li>
+              `).join('')}
+            </ul>
 
-        importData: function() {
-            const file = document.getElementById('import-file').files[0];
-            if(!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                try {
-                    const imported = JSON.parse(e.target.result);
-                    localStorage.setItem(DB_NAME, JSON.stringify(imported));
-                    alert('تم استرجاع البيانات بنجاح! سيتم تحديث الصفحة.');
-                    location.reload();
-                } catch(err) {
-                    alert('الملف غير صالح');
-                }
-            };
-            reader.readAsText(file);
-        },
+            <div class="mt-6 flex items-center gap-3">
+              <div class="inline-flex items-center rounded-xl bg-arctic-950 border border-slate-700">
+                <button type="button" onclick="changeModalQty(-1)" class="w-9 h-10 text-lg font-bold text-slate-200 hover:text-sky-300">−</button>
+                <span id="modalQtyValue" class="w-8 text-center text-sm font-black text-white">1</span>
+                <button type="button" onclick="changeModalQty(1)" class="w-9 h-10 text-lg font-bold text-slate-200 hover:text-sky-300">+</button>
+              </div>
+              <button type="button" onclick="addFromModal('${product.id}')" class="flex-1 rounded-xl bg-gradient-to-l from-sky-400 to-cyan-300 hover:from-sky-300 hover:to-cyan-200 text-slate-950 font-black py-2.5 text-sm shadow-lg transition">
+                أضف للسلة
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
 
-        resetSystem: function() {
-            if(confirm('هل أنت متأكد تماماً؟ سيتم حذف كل شيء!')) {
-                localStorage.removeItem(DB_NAME);
-                location.reload();
-            }
-        }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function changeModalQty(delta) {
+      modalQty = Math.max(1, modalQty + delta);
+      const el = document.getElementById('modalQtyValue');
+      if (el) el.textContent = modalQty;
+    }
+
+    function addFromModal(id) {
+      addToCart(id, modalQty);
+      closeProductModal();
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('productModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================
+    // 5. CART & CHECKOUT LOGIC
+    // =========================================================
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2400);
+    }
+
+    function addToCart(id, qty = 1) {
+      const product = PRODUCTS.find(p => p.id === id);
+      if (!product || !product.inStock) return;
+
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({ id: product.id, name: product.name, price: product.price, qty });
+      }
+      saveCart();
+      updateCartUI();
+      showToast(`تمت إضافة "${product.name}" للسلة`);
+    }
+
+    function updateCartQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      saveCart();
+      updateCartUI();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(i => i.id !== id);
+      saveCart();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cartBadge');
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      badge.textContent = totalItems;
+
+      const container = document.getElementById('cartItemsContainer');
+      const summary = document.getElementById('cartSummaryBox');
+      const form = document.getElementById('checkoutForm');
+      const totalText = document.getElementById('cartTotalText');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl border border-dashed border-sky-400/25 bg-arctic-950/60 p-8 text-center">
+            <div class="text-4xl mb-3">🧊</div>
+            <div class="text-base font-extrabold text-white">السلة فارغة — أضف منتج!</div>
+            <p class="text-xs text-slate-400 mt-1">اختر من المنتجات المتوفرة للبدء بطلبك.</p>
+          </div>
+        `;
+        summary.classList.add('hidden');
+        form.classList.add('hidden');
+        return;
+      }
+
+      const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      totalText.textContent = formatIQD(total);
+      summary.classList.remove('hidden');
+      form.classList.remove('hidden');
+
+      container.innerHTML = cart.map(item => `
+        <div class="rounded-2xl bg-arctic-950/80 border border-sky-400/15 p-3.5 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-sm font-extrabold text-white truncate">${item.name}</div>
+            <div class="text-xs text-sky-300 font-bold mt-0.5">${formatIQD(item.price)}</div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="inline-flex items-center rounded-lg bg-slate-900 border border-slate-700">
+              <button type="button" onclick="updateCartQty('${item.id}', -1)" class="w-7 h-7 text-sm font-bold text-slate-200 hover:text-sky-300">−</button>
+              <span class="w-6 text-center text-xs font-black text-white">${item.qty}</span>
+              <button type="button" onclick="updateCartQty('${item.id}', 1)" class="w-7 h-7 text-sm font-bold text-slate-200 hover:text-sky-300">+</button>
+            </div>
+            <button type="button" onclick="removeFromCart('${item.id}')" class="w-7 h-7 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-bold" title="حذف">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openCart() {
+      const drawer = document.getElementById('cartDrawer');
+      const backdrop = document.getElementById('cartBackdrop');
+      const panel = document.getElementById('cartPanel');
+      drawer.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        panel.classList.remove('-translate-x-full');
+      });
+    }
+
+    function closeCart() {
+      const drawer = document.getElementById('cartDrawer');
+      const backdrop = document.getElementById('cartBackdrop');
+      const panel = document.getElementById('cartPanel');
+      backdrop.classList.add('opacity-0');
+      panel.classList.add('-translate-x-full');
+      setTimeout(() => drawer.classList.add('hidden'), 300);
+    }
+
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+
+    // Checkout form submit
+    document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const gov = document.getElementById('custGov').value.trim();
+      const notes = document.getElementById('custNotes').value.trim();
+      const errBox = document.getElementById('checkoutError');
+
+      if (!name || !phone || !gov) {
+        errBox.textContent = 'يرجى تعبئة الاسم الكامل، رقم الهاتف، واختيار المحافظة.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      errBox.classList.add('hidden');
+      const refNum = 'IB-' + Math.floor(100000 + Math.random() * 900000);
+      const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+      document.getElementById('orderConfirmDetails').innerHTML = `
+        <div class="flex justify-between"><span class="text-slate-400">رقم الطلب:</span><span class="font-black text-sky-300" dir="ltr">${refNum}</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">الاسم:</span><span class="font-bold text-white">${name}</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">الهاتف:</span><span class="font-bold text-white" dir="ltr">${phone}</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">المحافظة:</span><span class="font-bold text-white">${gov}</span></div>
+        ${notes ? `<div class="flex justify-between gap-4"><span class="text-slate-400">ملاحظات:</span><span class="font-semibold text-slate-200">${notes}</span></div>` : ''}
+        <div class="flex justify-between pt-2 border-t border-slate-800"><span class="text-slate-400">الإجمالي (توصيل مجاني):</span><span class="font-black text-emerald-300">${formatIQD(total)}</span></div>
+      `;
+
+      // Reset cart & form
+      cart = [];
+      saveCart();
+      updateCartUI();
+      e.target.reset();
+      closeCart();
+
+      const modal = document.getElementById('orderConfirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+
+    function closeOrderConfirm() {
+      const modal = document.getElementById('orderConfirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================
+    // 6. INTERACTIVE TEMPERATURE RECOVERY WIDGET
+    // =========================================================
+    const tempSlider = document.getElementById('tempSlider');
+    const tempValue = document.getElementById('tempValue');
+    const tempZoneBadge = document.getElementById('tempZoneBadge');
+    const tempDuration = document.getElementById('tempDuration');
+    const phaseTitle = document.getElementById('phaseTitle');
+    const phaseDesc = document.getElementById('phaseDesc');
+    const tempGlowRing = document.getElementById('tempGlowRing');
+
+    function updateTempUI(val) {
+      val = Number(val);
+      tempValue.textContent = val;
+
+      if (val >= 20) {
+        tempZoneBadge.textContent = 'حرارة الجسم العادية';
+        tempZoneBadge.className = 'rounded-full px-3 py-1 text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30';
+        tempDuration.textContent = 'جاهز للبدء';
+        phaseTitle.textContent = 'وضع الاستعداد قبل الغطسة';
+        phaseDesc.textContent = 'درجة حرارة سطح الجسم الطبيعية. انزل بالمؤشر إلى منطقة 3°C – 15°C لاكتشاف تأثير الماء البارد على التعافي والتركيز.';
+        tempGlowRing.style.borderColor = 'rgba(251, 191, 36, 0.35)';
+      } else if (val >= 11) {
+        tempZoneBadge.textContent = 'منطقة التعافي للمبتدئين';
+        tempZoneBadge.className = 'rounded-full px-3 py-1 text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-400/30';
+        tempDuration.textContent = 'المدة المقترحة: 3 – 5 دقائق';
+        phaseTitle.textContent = 'تنشيط الدورة الدموية والاستشفاء';
+        phaseDesc.textContent = 'درجة مثالية بعد التمرين لتقليل الشد العضلي والتعب، وتنشيط التركيز الذهني بشكل مريح ومتدرج.';
+        tempGlowRing.style.borderColor = 'rgba(56, 189, 248, 0.65)';
+      } else {
+        tempZoneBadge.textContent = 'منطقة التحدي القصوى';
+        tempZoneBadge.className = 'rounded-full px-3 py-1 text-xs font-bold bg-cyan-400/20 text-cyan-200 border border-cyan-300/45';
+        tempDuration.textContent = 'المدة المقترحة: 1 – 3 دقائق';
+        phaseTitle.textContent = 'أقصى تركيز وتحمّل ذهني';
+        phaseDesc.textContent = 'منطقة المحترفين لتحفيز الجهاز العصبي، رفع اليقظة الفورية، وبناء قوة التحمّل الذهني يومياً.';
+        tempGlowRing.style.borderColor = 'rgba(103, 232, 249, 0.9)';
+      }
+    }
+
+    window.setTemp = function(v) {
+      tempSlider.value = v;
+      updateTempUI(v);
     };
 
-    // تشغيل النظام
-    app.init();
-    // expose globally for inline onclick handlers
-    window.app = app;
-</script>
+    tempSlider.addEventListener('input', (e) => updateTempUI(e.target.value));
+
+    // =========================================================
+    // 7. MOBILE MENU
+    // =========================================================
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // =========================================================
+    // 8. AMBIENT FROST PARTICLES CANVAS
+    // =========================================================
+    function initFrostCanvas() {
+      const canvas = document.getElementById('frostCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      const count = Math.min(48, Math.floor(width / 28));
+      const particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.1 + 0.6,
+        vy: Math.random() * 0.45 + 0.15,
+        vx: (Math.random() - 0.5) * 0.25,
+        a: Math.random() * 0.5 + 0.18
+      }));
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          p.y += p.vy;
+          p.x += p.vx;
+          if (p.y > height + 5) {
+            p.y = -5;
+            p.x = Math.random() * width;
+          }
+          if (p.x > width + 5) p.x = -5;
+          if (p.x < -5) p.x = width + 5;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(186, 230, 253, ${p.a})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    // Boot
+    renderProducts();
+    updateCartUI();
+    updateTempUI(34);
+    initFrostCanvas();
+  </script>
 </body>
 </html>
